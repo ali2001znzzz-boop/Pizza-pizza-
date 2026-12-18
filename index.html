@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز عيد ميلاد - Pizza Pizza</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #fff8f2;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      color: #c62828;
+      font-size: 24px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1ebe5d;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>حجز عيد ميلاد - Pizza Pizza</h1>
+    <form id="bookingForm">
+      <label for="name">الاسم</label>
+      <input type="text" id="name" required placeholder="اكتب اسمك" />
+
+      <label for="date">التاريخ والوقت</label>
+      <input type="datetime-local" id="date" required />
+
+      <label for="guests">عدد الضيوف</label>
+      <select id="guests">
+        <option value="5 ضيوف">5 ضيوف</option>
+        <option value="10 ضيوف (موصى به)" selected>10 ضيوف (موصى به)</option>
+        <option value="15 ضيفاً">15 ضيفاً</option>
+        <option value="20 ضيفاً">20 ضيفاً</option>
+      </select>
+
+      <label for="venue">مكان الجلسة</label>
+      <select id="venue">
+        <option value="غرفة VIP (بدون رسوم إضافية)" selected>غرفة VIP (بدون رسوم إضافية)</option>
+        <option value="حديقة داخلية (5,000 د.ع)">حديقة داخلية (5,000 د.ع)</option>
+      </select>
+
+      <button type="submit">إرسال الحجز عبر واتساب</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const date = document.getElementById("date").value;
+      const guests = document.getElementById("guests").value;
+      const venue = document.getElementById("venue").value;
+
+      const text =
+        "مرحباً Pizza Pizza، أود حجز عيد ميلاد:\n" +
+        "الاسم: " + name + "\n" +
+        "الوقت: " + date + "\n" +
+        "عدد الضيوف: " + guests + "\n" +
+        "المكان: " + venue;
+
+      const phone = "9647732616940";
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
